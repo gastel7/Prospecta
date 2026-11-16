@@ -1,19 +1,54 @@
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 import csv
 from django.contrib import messages
 from django.http import HttpResponse
 
-from .models import SaisieJour  # Ajustez le chemin de l'import si nécessaire
 from datetime import date as date_type
 
-from .forms import SaisieTotalForm, EffectifCanalForm, ResultatCanalForm, CsvImportForm
-from .models import SaisieJour, ResultatCanal
+from .forms import SaisieTotalForm, EffectifCanalForm, ResultatCanalForm, CsvImportForm, ProspectForm
+from .models import SaisieJour, ResultatCanal, Prospect
 
 CANAUX = [code for code, _ in ResultatCanal.CANAL_CHOIX]
 LIBELLES = dict(ResultatCanal.CANAL_CHOIX)
+
+
+
+@login_required
+def creer_prospect(request):
+    form = ProspectForm(request.POST or None)
+    if form.is_valid():
+        prospect = form.save(commit=False)
+        prospect.responsable = request.user
+        prospect.save()
+        return redirect("appels:liste_prospects")
+    return render(request, "prospects/formulaire_prospect.html", {"form": form, "titre": "Nouveau prospect"})
+
+
+@login_required
+def modifier_prospect(request, pk):
+    prospect = get_object_or_404(Prospect, pk=pk, a_la_corbeille=False)
+    form = ProspectForm(request.POST or None, instance=prospect)
+    if form.is_valid():
+        form.save()
+        return redirect("appels:liste_prospects")
+    return render(request, "prospects/formulaire_prospect.html", {"form": form, "titre": "Modifier le prospect"})
+
+@login_required
+def liste_prospects(request):
+    statut = request.GET.get("statut", "")
+    prospects = Prospect.objects.filter(a_la_corbeille=False).order_by("-cree_le")
+    if statut:
+        prospects = prospects.filter(statut=statut)
+
+    contexte = {
+        "prospects": prospects,
+        "statuts": Prospect.STATUTS,
+        "statut_actif": statut,
+    }
+    return render(request, "prospects/liste_prospects.html", contexte)
 
 
 def _etat(request):
@@ -239,10 +274,8 @@ def modifier_saisie(request, jour):
 
 @login_required
 def liste_saisies(request):
-    saisies = (SaisieJour.objects
-               .filter(utilisateur=request.user)
-               .prefetch_related('resultats')
-               .order_by('-date'))
+    saisies = (SaisieJour.objects.filter(utilisateur=request.user).prefetch_related('resultats').order_by('-date'))
+   
     lignes = []
     for s in saisies:
         resultats = list(s.resultats.all())
@@ -250,7 +283,7 @@ def liste_saisies(request):
             'saisie': s,
             'canaux': [{
                 'libelle': r.get_canal_display(),
-                'effectif': r.effectif,
+                'effectif': r.effectif, 
                 'attente': r.attente,
                 'accord': r.accord,
                 'refus': r.refus(),
@@ -348,3 +381,4 @@ def exporter_csv(request):
             ])
 
     return response
+

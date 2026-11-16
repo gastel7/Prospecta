@@ -1,5 +1,15 @@
 from django import forms
 from django.utils import timezone
+from .models import Prospect
+
+
+class ProspectForm(forms.ModelForm):
+    class Meta:
+        model = Prospect
+        fields = [
+            "nom", "entreprise", "telephone", "email",
+            "adresse", "source", "montant_estime", "notes",
+        ]
 
 
 class CsvImportForm(forms.Form):

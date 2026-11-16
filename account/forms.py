@@ -3,12 +3,12 @@ from django.contrib.auth.models import User
 
 
 class InscriptionForm(forms.Form):
-    last_name = forms.CharField(label="Nom", max_length=150)
-    first_name = forms.CharField(label="Prénom", max_length=150)
-    email = forms.EmailField(label="Email")
-    telephone = forms.CharField(label="Téléphone", max_length=30)
-    password = forms.CharField(label="Mot de passe", widget=forms.PasswordInput)
-    password2 = forms.CharField(label="Confirmer le mot de passe", widget=forms.PasswordInput)
+    last_name = forms.CharField(label="Nom", max_length=150, widget= forms.TextInput(attrs={'placeholder': 'Dupont'}))
+    first_name = forms.CharField(label="Prénom", max_length=150, widget= forms.TextInput(attrs={'placeholder': 'Jean'}))
+    email = forms.EmailField(label="Email",  widget= forms.EmailInput(attrs={'placeholder': 'email@example.com'}))
+    telephone = forms.CharField(label="Téléphone", max_length=30, widget= forms.TextInput(attrs={'placeholder': '+242 06 123 4567'}))
+    password = forms.CharField(label="Mot de passe", widget=forms.PasswordInput(attrs={'placeholder': '⋇⋇⋇⋇⋇⋇⋇⋇⋇⋇⋇⋇'}))
+    password2 = forms.CharField(label="Confirmer le mot de passe", widget=forms.PasswordInput(attrs={'placeholder': '⋇⋇⋇⋇⋇⋇⋇⋇⋇⋇⋇⋇'}))
 
     # Vérifie que l'email n'est pas déjà pris
     def clean_email(self):
@@ -26,5 +26,12 @@ class InscriptionForm(forms.Form):
 
 
 class ConnexionForm(forms.Form):
-    email = forms.EmailField(label="Email")
-    password = forms.CharField(label="Mot de passe", widget=forms.PasswordInput)
+    email = forms.EmailField(label="Email", widget= forms.EmailInput(attrs={'placeholder': 'email@example.com'}))
+    password = forms.CharField(label="Mot de passe", widget=forms.PasswordInput(attrs={'placeholder': '⋇⋇⋇⋇⋇⋇⋇⋇⋇⋇⋇⋇'}))
+
+    widgets = {
+        'first_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Jean'}),
+        'last_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Dupont'}),
+        'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'email@example.com'}),
+        'tel': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '+242 06 123 4567'}),
+    }

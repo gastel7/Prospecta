@@ -1,0 +1,125 @@
+:root{
+    --bleu: #1f4e79;
+    --bleu-clair: #e8f0f8;
+    --gris-clair: #f4f5f7;
+    --bordure: #d0d7de;
+    --rouge: #c62828;
+}
+
+*{
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body{
+    background: var(--gris-clair);
+    color: #222;
+    line-height: 1.5;
+    max-width: 100vw;
+    /* min-height: 100vh; */
+    /* max-height: 100vh; */
+    margin: 0 auto;
+    /* padding: 24px 16px 48px; */
+}
+
+.container{
+    width: 100%;
+    height: 100%;
+}
+
+.container_sub{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* display: flex;
+    flex-wrap: wrap; */
+    width: 100%;
+}
+
+/* La section avec logo */
+.section_text{
+    display: flex;
+    justify-content: center;
+    /* background-color: #1f4e79; */
+    /* background-color: #02101e; */
+    /* background-color: #010a12; */
+    background-color: #01070d;
+    padding-top: 10%;
+}
+
+
+
+/* La section qui contient les champs du formulaire */
+.section_form{
+    padding: 10px 50px 0 30px;
+    min-height: 100vh;
+    height: 100%;
+}
+
+.section_form .title_page{
+    font-size: 3em;
+    margin-bottom: 0px;
+}
+
+.section_form .title_page_sub_text{
+    margin-top: 0;
+    font-size: 1.040rem;
+}
+
+.section_form form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    /* padding: 30px; */
+    padding-left: 0;
+    gap: 25px;
+}
+
+.section_form form section{
+    display: flex;
+    width: 100%;
+    column-gap: 15px;
+}
+
+.section_form form div{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    row-gap: 10px;
+}
+
+
+.section_form form div input,.section_form form div button {
+    padding: 10px 12px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: none;
+    outline: solid black 2px;
+}
+
+.section_form form  a, .link_log a{
+    align-self: flex-end;
+    color: var(--bleu);
+    text-decoration: none;
+}
+
+.section_form form  a:hover, .link_log a:hover{
+    text-decoration: underline;
+}
+
+.section_form form div button {
+    background-color: var(--bleu);
+    color: var(--bleu-clair);
+    font-weight: bold;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    font-size: 1.076em;
+    cursor: pointer;
+}
+
+
+.link_log{
+    text-align: center;
+    margin-top: 35px;
+    font-size: 1.1em;
+}

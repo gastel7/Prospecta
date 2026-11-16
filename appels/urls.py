@@ -13,5 +13,8 @@ urlpatterns = [
     path('saisies/', views.liste_saisies, name='liste_saisies'),
     path('tableau/', views.tableau_general, name='tableau_general'),
     path('saisies/exporter/', views.exporter_csv, name='exporter_csv'),
+    path("prospects/nouveau/", views.creer_prospect, name="creer_prospect"),
+    path("prospects/<int:pk>/modifier/", views.modifier_prospect, name="modifier_prospect"),
+    path("prospects/", views.liste_prospects, name="liste_prospects"),
     # path('importer-csv/', views.importer_csv, name='importer_csv'),
 ]

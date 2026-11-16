@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prospects</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Prospects</h1>
+
+    <a href="{% url 'appels:creer_prospect' %}">+ Nouveau prospect</a>
+
+    <nav class="onglets">
+        <a href="{% url 'appels:liste_prospects' %}" class="{% if not statut_actif %}actif{% endif %}">Tous</a>
+        
+        {% for code, libelle in statuts %}
+            <a href="?statut={{ code }}" class="{% if code == statut_actif %}actif{% endif %}">{{ libelle }}</a>
+        {% endfor %}
+    </nav>
+
+    {% for prospect in prospects %}
+        <div class="carte-prospect">
+            <strong>{{ prospect.nom }}</strong> {{ prospect.entreprise }}
+            <p>{{ prospect.telephone }} · {{ prospect.get_statut_display }}</p>
+            <p>{{ prospect.responsable|default:"Non attribué" }}</p>
+            <a href="{% url 'appels:modifier_prospect' prospect.pk %}">Modifier</a>
+        </div>
+    {% empty %}
+        <p>Aucun prospect pour le moment.</p>
+    {% endfor %}
+</body>
+</html>

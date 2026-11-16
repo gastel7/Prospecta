@@ -1,6 +1,7 @@
 from django.db import models
 from django.utils import timezone
 from django.contrib.auth.models import User
+from django.conf import settings
 
 
 class SaisieJour(models.Model):
@@ -40,4 +41,40 @@ class ResultatCanal(models.Model):
     def __str__(self):
         return f"{self.get_canal_display()} ({self.saisie.date:%d/%m/%Y})"
 
+
+class Prospect(models.Model):
+    STATUTS = [
+        ("nouveau", "Nouveau"),
+        ("indisponible", "Indisponible"),
+        ("joignable", "Joignable – action à choisir"),
+        ("a_rappeler", "À rappeler"),
+        ("courrier", "Courrier à envoyer"),
+        ("a_rencontrer", "À rencontrer"),
+        ("rencontre", "Rencontré"),
+        ("client", "Client"),
+        ("non_converti", "Non converti"),
+    ]
+
+    nom = models.CharField(max_length=150)
+    entreprise = models.CharField(max_length=150, blank=True)
+    telephone = models.CharField(max_length=30, blank=True)
+    email = models.EmailField(blank=True)
+    adresse = models.CharField(max_length=255, blank=True)
+    source = models.CharField(max_length=100, blank=True)
+    montant_estime = models.PositiveIntegerField(null=True, blank=True)
+    notes = models.TextField(blank=True)
+
+    statut = models.CharField(max_length=20, choices=STATUTS, default="nouveau")
+    responsable = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="prospects",
+    )
+    a_la_corbeille = models.BooleanField(default=False)
+    cree_le = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.nom} - {self.entreprise}" if self.entreprise else self.nom
 
